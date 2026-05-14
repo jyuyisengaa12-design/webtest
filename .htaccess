@@ -1,0 +1,94 @@
+# =========================================================
+# KHALIM WEBSITE SECURITY CONFIGURATION (.htaccess)
+# =========================================================
+
+# Disable directory browsing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "^(\.htaccess|\.env|config\.php|database\.php|composer\.json|package\.json)">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Prevent access to backup and source files
+<FilesMatch "\.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Block access to hidden files
+RedirectMatch 403 /\..*$
+
+# Disable server signature
+ServerSignature Off
+
+# Prevent clickjacking
+Header always append X-Frame-Options SAMEORIGIN
+
+# Prevent MIME sniffing
+Header set X-Content-Type-Options "nosniff"
+
+# Enable XSS protection
+Header set X-XSS-Protection "1; mode=block"
+
+# Referrer policy
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+# Content Security Policy (CSP)
+Header set Content-Security-Policy "default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval';"
+
+# Disable TRACE and TRACK methods
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK)
+RewriteRule .* - [F]
+
+# Prevent hotlinking of images
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^https://(www\.)?yourdomain\.com/ [NC]
+RewriteRule \.(jpg|jpeg|png|gif|webp)$ - [F]
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Block common bad bots
+SetEnvIfNoCase User-Agent "^BadBot" bad_bot
+SetEnvIfNoCase User-Agent "^MJ12bot" bad_bot
+SetEnvIfNoCase User-Agent "^AhrefsBot" bad_bot
+
+<RequireAll>
+    Require all granted
+    Require not env bad_bot
+</RequireAll>
+
+# Disable PHP execution inside uploads folder
+<Directory "/uploads">
+    php_flag engine off
+</Directory>
+
+# Protect against script injections
+RewriteCond %{QUERY_STRING} (\<|%3C).*script.*(\>|%3E) [NC,OR]
+RewriteCond %{QUERY_STRING} base64_encode[^(]*\(
+RewriteCond %{QUERY_STRING} (\<|%3C).*iframe.*(\>|%3E) [NC,OR]
+RewriteCond %{QUERY_STRING} (\<|%3C).*img.*(\>|%3E) [NC]
+RewriteRule .* - [F]
+
+# Limit file upload size (optional)
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
+
+# Session security
+php_flag session.cookie_httponly on
+php_flag session.cookie_secure on
+
+# Disable file execution in sensitive folders
+RewriteRule ^(includes|config|backup)/.*$ - [F,L]
+
+# Custom error pages
+ErrorDocument 403 /403.html
+ErrorDocument 404 /404.html
+
+# =========================================================
+# END SECURITY RULES
+# =========================================================

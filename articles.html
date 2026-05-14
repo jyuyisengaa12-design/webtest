@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khalim | Articles</title>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#f4f9f4;
+      color:#1f2937;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    img{
+      width:100%;
+      display:block;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================== */
+
+    nav{
+      width:100%;
+      background:#0f172a;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:white;
+      font-size:28px;
+      font-weight:700;
+    }
+
+    /* LOGO IMAGE LINK */
+    .logo img{
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid white;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#86efac;
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+
+    .hero{
+      height:50vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+      url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    .hero-content h1{
+      font-size:58px;
+      margin-bottom:15px;
+    }
+
+    .hero-content p{
+      font-size:18px;
+      color:#e5e7eb;
+      max-width:700px;
+    }
+
+    /* =========================
+       SEARCH BAR
+    ========================== */
+
+    .search-section{
+      padding:50px 8% 20px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .search-box{
+      width:100%;
+      max-width:700px;
+      display:flex;
+      background:white;
+      border-radius:50px;
+      overflow:hidden;
+      box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .search-box input{
+      flex:1;
+      padding:18px 25px;
+      border:none;
+      outline:none;
+      font-size:16px;
+    }
+
+    .search-box button{
+      padding:18px 35px;
+      border:none;
+      background:#16a34a;
+      color:white;
+      cursor:pointer;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .search-box button:hover{
+      background:#14532d;
+    }
+
+    /* =========================
+       ARTICLES SECTION
+    ========================== */
+
+    .articles-section{
+      padding:50px 8% 100px;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      color:#14532d;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#6b7280;
+    }
+
+    .articles-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:35px;
+    }
+
+    .article-card{
+      background:white;
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      transition:0.4s;
+    }
+
+    .article-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .article-image{
+      height:240px;
+      overflow:hidden;
+    }
+
+    .article-image img{
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .article-card:hover img{
+      transform:scale(1.08);
+    }
+
+    .article-content{
+      padding:28px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:7px 16px;
+      background:#dcfce7;
+      color:#166534;
+      border-radius:30px;
+      font-size:13px;
+      font-weight:600;
+      margin-bottom:18px;
+    }
+
+    .article-content h3{
+      font-size:25px;
+      margin-bottom:15px;
+      color:#111827;
+    }
+
+    .article-content p{
+      color:#6b7280;
+      margin-bottom:22px;
+      line-height:1.7;
+    }
+
+    .article-footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .read-more{
+      color:#16a34a;
+      font-weight:600;
+    }
+
+    .date{
+      color:#9ca3af;
+      font-size:14px;
+    }
+
+    /* =========================
+       FEATURED ARTICLE
+    ========================== */
+
+    .featured{
+      margin-bottom:80px;
+      background:white;
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:0 10px 35px rgba(0,0,0,0.08);
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+    }
+
+    .featured-image img{
+      height:100%;
+      object-fit:cover;
+    }
+
+    .featured-content{
+      padding:50px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .featured-content h2{
+      font-size:42px;
+      margin:20px 0;
+      color:#14532d;
+    }
+
+    .featured-content p{
+      color:#4b5563;
+      margin-bottom:25px;
+      line-height:1.8;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 35px;
+      background:#16a34a;
+      color:white;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.3s;
+      width:max-content;
+    }
+
+    .btn:hover{
+      background:#14532d;
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    footer{
+      background:#0f172a;
+      color:#cbd5e1;
+      padding:60px 8%;
+    }
+
+    .footer-content{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:40px;
+    }
+
+    footer h3{
+      color:white;
+      margin-bottom:20px;
+    }
+
+    footer p{
+      line-height:1.8;
+    }
+
+    .copyright{
+      text-align:center;
+      margin-top:40px;
+      padding-top:20px;
+      border-top:1px solid #334155;
+    }
+
+    /* =========================
+       MOBILE
+    ========================== */
+
+    @media(max-width:768px){
+
+      .hero-content h1{
+        font-size:40px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .featured-content{
+        padding:30px;
+      }
+
+      .featured-content h2{
+        font-size:32px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       NAVBAR
+  ========================== -->
+
+  <nav>
+
+    <div class="logo">
+
+      <!-- LOGO IMAGE -->
+      <img src="https://cdn-icons-png.flaticon.com/512/628/628324.png" alt="Khalim Logo">
+
+      <span>Khalim</span>
+
+    </div>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="articles.html">Articles</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+
+  </nav>
+
+  <!-- =========================
+       HERO
+  ========================== -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Botany & Conservation Articles</h1>
+
+      <p>
+        Explore research, environmental sustainability,
+        biodiversity protection, medicinal plants, and conservation innovations.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- =========================
+       SEARCH BAR
+  ========================== -->
+
+  <section class="search-section">
+
+    <div class="search-box">
+
+      <input type="text" id="searchInput" placeholder="Search articles...">
+
+      <button onclick="searchArticles()">Search</button>
+
+    </div>
+
+  </section>
+
+  <!-- =========================
+       ARTICLES SECTION
+  ========================== -->
+
+  <section class="articles-section">
+
+    <div class="featured">
+
+      <div class="featured-image">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1400&auto=format&fit=crop" alt="">
+      </div>
+
+      <div class="featured-content">
+
+        <span class="tag">Featured</span>
+
+        <h2>The Future of Forest Conservation in Africa</h2>
+
+        <p>
+          Forest ecosystems are essential for biodiversity, climate regulation,
+          and sustainable livelihoods. Learn how conservation initiatives across
+          Africa are restoring degraded ecosystems and protecting endangered species.
+        </p>
+
+        <a href="#" class="btn">Read Full Article</a>
+
+      </div>
+
+    </div>
+
+    <div class="section-title">
+
+      <h2>Latest Articles</h2>
+
+      <p>Discover recent publications from Khalim.</p>
+
+    </div>
+
+    <div class="articles-grid" id="articlesContainer">
+
+      <!-- ARTICLE 1 -->
+      <div class="article-card">
+
+        <div class="article-image">
+          <img src="https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=1200&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="article-content">
+
+          <span class="tag">Botany</span>
+
+          <h3>Rare Plant Species in East Africa</h3>
+
+          <p>
+            Understanding endangered flora and the importance
+            of preserving native ecosystems.
+          </p>
+
+          <div class="article-footer">
+
+            <a href="#" class="read-more">Read More →</a>
+
+            <span class="date">May 2026</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ARTICLE 2 -->
+      <div class="article-card">
+
+        <div class="article-image">
+          <img src="https://images.unsplash.com/photo-1492496913980-501348b61469?q=80&w=1200&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="article-content">
+
+          <span class="tag">Conservation</span>
+
+          <h3>Climate Change and Forest Restoration</h3>
+
+          <p>
+            Discover how restoration programs are helping communities
+            fight climate change and biodiversity loss.
+          </p>
+
+          <div class="article-footer">
+
+            <a href="#" class="read-more">Read More →</a>
+
+            <span class="date">April 2026</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ARTICLE 3 -->
+      <div class="article-card">
+
+        <div class="article-image">
+          <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1200&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="article-content">
+
+          <span class="tag">Sustainability</span>
+
+          <h3>Green Agriculture Innovations</h3>
+
+          <p>
+            Sustainable farming practices improving productivity
+            while protecting the environment.
+          </p>
+
+          <div class="article-footer">
+
+            <a href="#" class="read-more">Read More →</a>
+
+            <span class="date">March 2026</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ARTICLE 4 -->
+      <div class="article-card">
+
+        <div class="article-image">
+          <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=1200&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="article-content">
+
+          <span class="tag">Medicinal Plants</span>
+
+          <h3>Medicinal Plants and Traditional Knowledge</h3>
+
+          <p>
+            Exploring the scientific value and conservation
+            of medicinal plant species in Africa.
+          </p>
+
+          <div class="article-footer">
+
+            <a href="#" class="read-more">Read More →</a>
+
+            <span class="date">February 2026</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <div>
+
+        <h3>Khalim</h3>
+
+        <p>
+          A digital platform dedicated to botany,
+          biodiversity, conservation science,
+          and environmental sustainability.
+        </p>
+
+      </div>
+
+      <div>
+
+        <h3>Quick Links</h3>
+
+        <p>Home</p>
+        <p>Articles</p>
+        <p>About</p>
+        <p>Contact</p>
+
+      </div>
+
+      <div>
+
+        <h3>Contact</h3>
+
+        <p>Kigali, Rwanda</p>
+        <p>info@khalim.org</p>
+        <p>+250 700 000 000</p>
+
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      <p>© 2026 Khalim. All Rights Reserved.</p>
+    </div>
+
+  </footer>
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+
+  <script>
+
+    function searchArticles(){
+
+      let input = document.getElementById("searchInput").value.toLowerCase();
+
+      let cards = document.querySelectorAll(".article-card");
+
+      cards.forEach(card => {
+
+        let title = card.querySelector("h3").textContent.toLowerCase();
+
+        if(title.includes(input)){
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>
